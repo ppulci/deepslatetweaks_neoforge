@@ -1,12 +1,11 @@
 package com.syco.deepslatetweaks.mixin;
 
+import com.syco.deepslatetweaks.DeepslateTweaksConfig;
 import net.minecraft.world.level.block.Blocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.Slice;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
@@ -28,15 +27,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateStrength(Args args) {
-        // Set hardness to 1.5F (like stone) and keep resistance at 6.0F
-        args.set(0, 1.5F);
-        args.set(1, 6.0F);
-    }
-
-    // Or as a quick test:
-    @Inject(method = "<clinit>", at = @At("HEAD"))
-    private static void testClinit(CallbackInfo ci) {
-        System.out.println("Blocks <clinit> initialized!");
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate"));
     }
 
     // Modify Cobbled Deepslate block strength
@@ -54,9 +46,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyCobbledDeepslateStrength(Args args) {
-        // Set hardness to 2.0F (like cobblestone) and keep resistance at 6.0F
-        args.set(0, 2.0F);
-        args.set(1, 6.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("cobbled_deepslate"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("cobbled_deepslate"));
     }
 
     // Redirect the Deepslate Gold Ore registry
@@ -74,9 +65,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateGoldOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_gold_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_gold_ore"));
     }
 
     // Redirect the Deepslate Iron Ore registry
@@ -94,9 +84,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateIronOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_iron_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_iron_ore"));
     }
 
     // Redirect the Deepslate Coal Ore registry
@@ -114,9 +103,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateCoalOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_coal_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_coal_ore"));
     }
 
     // Redirect the Deepslate Lapis Ore registry
@@ -134,9 +122,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateLapisOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_lapis_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_lapis_ore"));
     }
 
     // Redirect the Deepslate Diamond Ore registry
@@ -154,9 +141,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateDiamondOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_diamond_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_diamond_ore"));
     }
 
     // Redirect the Deepslate Redstone Ore registry
@@ -174,9 +160,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateRedstoneOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_redstone_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_redstone_ore"));
     }
 
 
@@ -195,9 +180,8 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateEmeraldOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_emerald_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_emerald_ore"));
     }
 
     // Redirect the Deepslate Copper Ore registry
@@ -215,8 +199,7 @@ public class BlocksMixin {
             )
     )
     private static void modifyDeepslateCopperOreStrength(Args args) {
-        // ore strength is 3.0f
-        args.set(0, 3.0F);
-        args.set(1, 3.0F);
+        args.set(0, (float) DeepslateTweaksConfig.hardness("deepslate_copper_ore"));
+        args.set(1, (float) DeepslateTweaksConfig.blastResistance("deepslate_copper_ore"));
     }
 }
