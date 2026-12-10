@@ -17,9 +17,12 @@ Follow the steps in order. Each one gates the next, so don't skip or reorder the
 
 1. Read the repo's `HANDOFF.md` (orientation, fragile points, and the per-loader smoke-test
    procedure) and `README.md`.
-2. Run `gradlew build` on the untouched repo. If it's already red, stop and report. You can't
+2. Make sure a JDK 25 can start Gradle (`java -version` or `JAVA_HOME`). Gradle provisions the
+   *toolchain* JDK itself, but `gradlew` needs a JVM to bootstrap. A fresh machine may have
+   none (and no `~/.gradle`). In that case, ask the user to install Temurin 25.
+3. Run `gradlew build` on the untouched repo. If it's already red, stop and report. You can't
    diagnose a version-bump failure on top of a broken build.
-3. Read the surface: `gradle.properties`, `build.gradle`, `settings.gradle`, the gradle wrapper
+4. Read the surface: `gradle.properties`, `build.gradle`, `settings.gradle`, the gradle wrapper
    properties, `BlocksMixin.java`, `deepslatetweaks.mixins.json`, and the mod metadata (a
    template on NeoForge).
 
@@ -55,6 +58,14 @@ they call for. Reference facts:
   dependency jar in the Gradle cache and grep it, or run `javap` on it. A JDK lives under
   `~/.gradle/jdks`.
 - Fold cheap housekeeping (dead code, unused imports) into the port.
+- If the build fails **before our code compiles**, in a toolchain task such as NeoForge's
+  `createMinecraftArtifacts` (NFRT "Node action for recompile failed" with errors inside
+  `net.minecraft.*`), the Gradle plugin is too old for the new game version. Bump it to the
+  latest version (26.3 needed ModDevGradle 2.0.141 → 2.0.150).
+- Don't edit build files with Windows PowerShell `Set-Content -Encoding utf8`. It writes a BOM,
+  and Gradle then fails with `Unexpected character` at line 1. Use the Edit tool or `sed`.
+- Treat versions on unverified branches (e.g. ones prepared by a cloud session without network
+  access) as guesses. Re-check them against the maven metadata.
 
 ## Step 3: Compile
 
@@ -121,7 +132,9 @@ mandatory.
 install a server into an empty scratch dir. Copy the jar into `mods/`, write `eula=true`, launch
 with `--nogui`, and grep for the self-check line with the **modded** values **and** `Done (...s)!`.
 Block hardness is server-authoritative, so a dedicated server fully verifies the mod. Benign on
-first boot: `Failed to load properties from file: server.properties`. The exact commands per
+first boot: `Failed to load properties from file: server.properties`. Also benign on Windows:
+`Appender DebugFile` errors citing `io.netty.channel.kqueue.Native` / `epoll.Native` (Netty probing
+non-Windows transports; seen on Forge 26.3). The exact commands per
 loader are in the table below and in each repo's HANDOFF.md.
 
 ## Wrap-up
@@ -148,3 +161,5 @@ loader are in the table below and in each repo's HANDOFF.md.
 - 26.1.2 → 26.2: the mixin broke **silently** (see the gotcha). The self-check caught it and the
   anchors were moved to `BlockItemIds`/`Blocks` with pinned opcodes. Stone and dirt controls were
   added to the self-check.
+- 26.2 → 26.3 (NeoForge 26.3.0.119, stable): the mixin survived unchanged. The only change
+  needed was ModDevGradle 2.0.141 → 2.0.150, because NFRT couldn't recompile 26.3 sources.
