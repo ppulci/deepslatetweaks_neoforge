@@ -86,6 +86,11 @@ Expected: **deepslate 1.5, cobbled 2.0, deepslate iron ore 3.0; controls stone 1
 Read this value-level check every time. "Reached the title screen with no mixin errors" is
 **not** proof. That exact state shipped a silent breakage in the 26.2 port.
 
+Also grep for `Mods loaded with N warning(s)`. Any load warning about our mod makes NeoForge
+show a full-screen warning list before the title screen, which users report as a "crash". Fix
+these before release. For example, 26.3 deprecated `logoFile` in `neoforge.mods.toml`, so use
+`iconFile` for the square `icon.png`.
+
 Benign noise, don't chase it: the mixin DEBUG line `Compatibility level JAVA_25 ... higher than
 the maximum level supported by this version of mixin`.
 
